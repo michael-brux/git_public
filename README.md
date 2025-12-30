@@ -1,2 +1,2 @@
-# _git_public
+# git_public
 Git copy private repo to public repo
