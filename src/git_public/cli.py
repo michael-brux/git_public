@@ -1,6 +1,7 @@
 import click
 from git_public import __version__
 from git_public.cmd_commit import commit
+from git_public.cmd_push import push
 
 import subprocess
 from pathlib import Path
@@ -137,6 +138,8 @@ def main(ctx):
         click.echo(ctx.get_help())
 
 main.add_command(commit)
+main.add_command(push)
+
 
 @main.command("show")
 def show():
