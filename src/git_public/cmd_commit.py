@@ -1,5 +1,6 @@
 import click
 import subprocess
+import os
 from pathlib import Path
 from datetime import datetime
 
@@ -16,8 +17,17 @@ def commit(message):
 
     try:
         subprocess.run(["git", "add", "."], check=True)
-        # Use --date to set the author date
-        subprocess.run(["git", "commit", "-m", message, "--date", date_str], check=True)
+        
+        # Prepare environment with GIT_COMMITTER_DATE
+        env = os.environ.copy()
+        env["GIT_COMMITTER_DATE"] = date_str
+        
+        # Use --date to set the author date, and env var for committer date
+        subprocess.run(
+            ["git", "commit", "-m", message, "--date", date_str], 
+            check=True,
+            env=env
+        )
         click.echo(f"Changes committed successfully with date {date_str}.")
     except subprocess.CalledProcessError as e:
         click.echo(f"Error committing changes: {e}", err=True)
