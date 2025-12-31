@@ -1,5 +1,6 @@
 import click
 from git_public import __version__
+from git_public.cmd_commit import commit
 
 import subprocess
 from pathlib import Path
@@ -135,6 +136,7 @@ def main(ctx):
         click.echo("git-public: Git copy private repo to public repo")
         click.echo(ctx.get_help())
 
+main.add_command(commit)
 
 @main.command("show")
 def show():
