@@ -16,7 +16,6 @@ authors = [
 classifiers = [
   "Development Status :: 4 - Beta",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.8",
   "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -28,12 +27,13 @@ classifiers = [
 ]
 dependencies = [
   "click",
+  "tomli; python_version < '3.11'",
 ]
 
 [project.urls]
-Homepage = "https://github.com/michaelbrux/git-public"
-Issues = "https://github.com/michaelbrux/git-public/issues"
-Source = "https://github.com/michaelbrux/git-public"
+Homepage = "https://github.com/michael-brux/git-public"
+Issues = "https://github.com/michael-brux/git-public/issues"
+Source = "https://github.com/michael-brux/git-public"
 
 [project.scripts]
 git-public = "git_public.cli:main"
